@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pytopia Course Home</title>
-<meta name="claude:search" content="The home page of a free Pytopia course on building products with AI. It lists the course sessions as tickets, with the next session on working with Claude desktop and Claude Code, and shows the formats lessons come in: slides, interactive pages, dashboards and diagrams. Warm off-white page with deep teal, peach ticket stubs and bright coloured words.">
+<meta name="claude:search" content="The home page of a free Pytopia course on building products with AI. It lists the course sessions as cards on a route, with the next session on working with Claude desktop and Claude Code, and shows the formats lessons come in: slides, interactive pages, dashboards and diagrams. Warm off-white page with deep teal and bright coloured words.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, warm and calm; visuals first, few words
-   IDEA a course as a strip of admission tickets: each session is a ticket you tear off
-   PICTURE the up-next ticket, its top drawn as Claude desktop with Claude Code in front
+   IDEA a course as a route of stops: each session is a card on the line
+   PICTURE the up-next card, its top drawn as Claude desktop with Claude Code in front
    COLOUR Pytopia style v1: warm off-white, ink, deep teal, peach stubs, one bright colour per format
    TYPE Plus Jakarta Sans 800 sentence + 500/600 text
-   LAYOUT laptop: sentence left, big ticket right; then sessions strip, formats row. phone: sentence, ticket, strip */
+   LAYOUT laptop: sentence left, big up-next card right; then sessions strip, formats row. phone: sentence, card, strip */
 /*PYTOPIA_CSS*/
 /* ---- page ---- */
 .hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:40px 56px}
 .hero .chip{margin-bottom:22px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.next .tk-top{padding:0;overflow:hidden}
+.next{padding:0;overflow:hidden}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--amber);white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:9999px;background:currentColor}
+.status.live{color:var(--teal-deep)}
+.lbl{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .scene{display:block;width:100%;height:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--mint) 38%,var(--surface)),var(--surface))}
 .next .meta{padding:16px 20px 20px}
 .next h2{margin:6px 0 0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
 .fmts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:15px}
-.soon{font-size:14px;font-weight:700;color:var(--amber)}
-.stub-r{margin-left:auto}
 .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.strip .tk-top{min-height:190px;display:flex;flex-direction:column;gap:10px}
+.scard{min-height:190px;display:flex;flex-direction:column;gap:10px;padding:18px;color:var(--ink);text-decoration:none}
+.scard.ghost{background:transparent;border:2px dashed var(--edge);box-shadow:none}
 .strip .ttl{margin:0;font-size:17px;font-weight:700;line-height:1.3}
 .ghost .ttl{color:var(--muted)}
 .route{position:relative;height:28px;margin:0 0 10px}
@@ -69,8 +72,7 @@
       </div>
     </div>
 
-    <div class="ticket next" id="next">
-      <div class="tk-top">
+    <div class="card next" id="next">
         <svg class="scene" viewBox="0 0 520 280" role="img" aria-label="The Claude desktop app with a Claude Code terminal in front of it">
           <defs>
             <linearGradient id="term" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c27"/><stop offset="1" stop-color="#14201c"/></linearGradient>
@@ -102,15 +104,10 @@
           <rect x="278" y="240" width="9" height="14" rx="1.5" fill="#7fe0d2"/>
         </svg>
         <div class="meta">
-          <span class="t-label">Up next · Session 1</span>
+          <div class="lbl"><span class="t-label">Session 1</span><span class="status">Coming soon</span></div>
           <h2>Working with Claude desktop and Claude Code</h2>
           <div class="fmts"><span class="deg" style="--c:var(--c-pink)">Slides</span><span class="deg" style="--c:var(--c-green)">Interactive page</span></div>
         </div>
-      </div>
-      <div class="tk-stub">
-        <span class="ctag" style="--head:var(--mint)" aria-hidden="true"><b>S</b><span>01</span></span>
-        <span class="soon">Coming soon</span>
-      </div>
     </div>
   </section>
 
@@ -153,20 +150,20 @@ const formats = [
 ];
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const chips = fs => fs.map(f => `<span class="deg" style="--c:${(FMT[f]||{}).c||'var(--c-blue)'}">${esc(f)}</span>`).join('');
-const stubText = s => s.status==="live" ? `<span class="link-arrow stub-r">Open<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>` : `<span class="soon">${s.status==="next"?"Up next":"Planned"}</span>`;
+const statusText = s => s.status==="live" ? `<span class="status live">Open</span>` : `<span class="status">${s.status==="next"?"Up next":"Planned"}</span>`;
 const ticket = s => {
   const tag = s.url ? 'a' : 'div';
   const href = s.url ? ` href="${esc(s.url)}"` : '';
-  return `<${tag} class="ticket"${href}><div class="tk-top"><span class="t-label">Session ${Number(s.n)}</span><p class="ttl">${esc(s.title)}</p><div class="fmts" style="margin-top:auto">${chips(s.formats)}</div></div><div class="tk-stub"><span class="ctag" style="--head:${s.status==="live"?"var(--sun)":"var(--mint)"}" aria-hidden="true"><b>S</b><span>${esc(s.n)}</span></span>${stubText(s)}</div></${tag}>`;
+  return `<${tag} class="card scard"${href}><div class="lbl"><span class="t-label">Session ${Number(s.n)}</span>${statusText(s)}</div><p class="ttl">${esc(s.title)}</p><div class="fmts" style="margin-top:auto">${chips(s.formats)}</div></${tag}>`;
 };
-const ghost = `<div class="ticket ghost" aria-label="More sessions to come"><div class="tk-top"><span class="t-label">Next</span><p class="ttl">More sessions get added here as they are made</p></div><div class="tk-stub"><span class="ctag" style="--head:var(--line);opacity:.5" aria-hidden="true"><b>S</b><span>··</span></span><span class="t-small">Planned after session 1</span></div></div>`;
+const ghost = `<div class="card scard ghost" aria-label="More sessions to come"><span class="t-label">Next</span><p class="ttl">More sessions get added here as they are made</p></div>`;
 document.getElementById('strip').innerHTML = sessions.map(ticket).join('') + ghost;
 document.getElementById('s-count').textContent = sessions.length;
 document.getElementById('fgrid').innerHTML = formats.map(f => `<article class="card fcard" style="--c:${f.c}"><div class="thumb" aria-hidden="true">${f.svg}</div><div class="in"><div><h3 class="t-h3">${esc(f.name)}</h3><p>${esc(f.text)}</p></div></div></article>`).join('');
-/* route line: a dot above each ticket, joined by a dotted line */
+/* route line: a dot above each card, joined by a dotted line */
 const rs = document.getElementById('route');
 const drawRoute = () => {
-  const cards = [...document.querySelectorAll('#strip .ticket')];
+  const cards = [...document.querySelectorAll('#strip .scard')];
   if (!cards.length) return;
   const box = rs.getBoundingClientRect();
   const first = cards[0].getBoundingClientRect().top;

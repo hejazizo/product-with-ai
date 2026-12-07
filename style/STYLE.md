@@ -50,7 +50,7 @@ Card title 18px / 800. Big figure 34px / 800. Body 16px / 500. Labels 13–14px 
 - `.ask` pill input with violet sparkle and round deep-teal send button.
 - `.tile` tinted square holding a stroke icon.
 - `.card`, `.card.warm` (peach), `.dotted-head`, `.list-row`, `.row` (list item with columns).
-- `.ticket` white top + notched corners + dotted tear line (6px dots fully inside the stub, 3px from its top edge) + peach `.tk-stub`; `.ticket.ghost` for a placeholder.
+- `.ticket` (only for dated things such as deadlines or events, never for session or lesson cards; Ali 2026-12-07) white top + notched corners + dotted tear line (6px dots fully inside the stub, 3px from its top edge) + peach `.tk-stub`; `.ticket.ghost` for a placeholder.
 - `.ctag` calendar tag (DEC / 7), also used as a session tag (S / 01).
 - `.segs` segment progress, `.bar` thin percentage bar.
 

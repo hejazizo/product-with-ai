@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pytopia Course Home</title>
+<meta name="claude:search" content="The home page of a free Pytopia course on building products with AI. It lists the course sessions as tickets, with the next session on working with Claude desktop and Claude Code, and shows the formats lessons come in: slides, interactive pages, dashboards and diagrams. Warm off-white page with deep teal, peach ticket stubs and bright coloured words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and calm; visuals first, few words
+   IDEA a course as a strip of admission tickets: each session is a ticket you tear off
+   PICTURE the up-next ticket, its top drawn as Claude desktop with Claude Code in front
+   COLOUR Pytopia style v1: warm off-white, ink, deep teal, peach stubs, one bright colour per format
+   TYPE Plus Jakarta Sans 800 sentence + 500/600 text
+   LAYOUT laptop: sentence left, big ticket right; then sessions strip, formats row. phone: sentence, ticket, strip */
+/*PYTOPIA_CSS*/
+/* ---- page ---- */
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:40px 56px}
+.hero .chip{margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.next .tk-top{padding:0;overflow:hidden}
+.scene{display:block;width:100%;height:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--mint) 38%,var(--surface)),var(--surface))}
+.next .meta{padding:16px 20px 20px}
+.next h2{margin:6px 0 0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.fmts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:15px}
+.soon{font-size:14px;font-weight:700;color:var(--amber)}
+.stub-r{margin-left:auto}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.strip .tk-top{min-height:190px;display:flex;flex-direction:column;gap:10px}
+.strip .ttl{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.ghost .ttl{color:var(--muted)}
+.route{position:relative;height:28px;margin:0 0 10px}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;background:color-mix(in srgb,var(--c) 10%,var(--surface));display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.thumb svg{width:78%;height:auto;max-height:120px}
+.fcard .in{padding:16px 18px 18px;display:flex;gap:12px;align-items:flex-start}
+.fcard p{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.foot{border-top:1px solid var(--line);padding-block:24px 36px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:14px;color:var(--muted)}
+.foot .logo{font-size:16px}
+@media(max-width:960px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:24px}.nav{display:none}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}.next h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><div class="blob sage"></div><div class="blob peach"></div></div>
+
+<header class="wrap top">
+  <a class="logo" href="#top"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5h5.5a4.5 4.5 0 0 1 0 9H8"/></svg></i>Pytopia</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" aria-current="page">Home</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#formats">Formats</a>
+  </nav>
+  <span class="chip" style="margin-left:auto">Product with AI</span>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-label="Course">
+    <div>
+      <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--c-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>Free course on YouTube</span>
+      <h1 class="t-sentence">Build real <a class="w" style="--c:var(--c-indigo)" href="#sessions">products</a> with <a class="w" style="--c:var(--c-violet)" href="#sessions">Claude</a>, learned through <a class="w" style="--c:var(--c-pink)" href="#formats">slides</a>, <a class="w" style="--c:var(--c-green)" href="#formats">interactive pages</a> and <a class="w" style="--c:var(--c-orange)" href="#formats">dashboards</a>.</h1>
+      <div class="cta">
+        <a class="btn primary" href="#sessions">See the sessions<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#formats">How lessons look</a>
+      </div>
+    </div>
+
+    <div class="ticket next" id="next">
+      <div class="tk-top">
+        <svg class="scene" viewBox="0 0 520 280" role="img" aria-label="The Claude desktop app with a Claude Code terminal in front of it">
+          <defs>
+            <linearGradient id="term" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c27"/><stop offset="1" stop-color="#14201c"/></linearGradient>
+          </defs>
+          <!-- desktop app window -->
+          <ellipse cx="230" cy="262" rx="200" ry="10" fill="#14201c" opacity=".08"/>
+          <rect x="34" y="26" width="372" height="226" rx="16" fill="#fff" stroke="rgba(20,32,28,.12)"/>
+          <path d="M34 42a16 16 0 0 1 16-16h340a16 16 0 0 1 16 16v14H34z" fill="#f3f1ee"/>
+          <circle cx="54" cy="41" r="4.5" fill="#e3a98d"/><circle cx="68" cy="41" r="4.5" fill="#f6c453"/><circle cx="82" cy="41" r="4.5" fill="#bfe5de"/>
+          <rect x="34" y="56" width="92" height="196" fill="#faf8f6"/>
+          <rect x="46" y="70" width="64" height="9" rx="4.5" fill="#0a6f63" opacity=".9"/>
+          <g fill="rgba(20,32,28,.12)"><rect x="46" y="90" width="56" height="7" rx="3.5"/><rect x="46" y="106" width="68" height="7" rx="3.5"/><rect x="46" y="122" width="48" height="7" rx="3.5"/><rect x="46" y="138" width="60" height="7" rx="3.5"/></g>
+          <!-- chat -->
+          <rect x="236" y="74" width="150" height="30" rx="15" fill="#0a6f63"/>
+          <rect x="252" y="86" width="100" height="6" rx="3" fill="#fff" opacity=".85"/>
+          <path d="M150 122l2.6 6.8 6.8 2.6-6.8 2.6-2.6 6.8-2.6-6.8-6.8-2.6 6.8-2.6z" fill="oklch(0.606 0.25 292.717)"/>
+          <g fill="rgba(20,32,28,.14)"><rect x="168" y="124" width="190" height="7" rx="3.5"/><rect x="168" y="138" width="160" height="7" rx="3.5"/><rect x="168" y="152" width="176" height="7" rx="3.5"/></g>
+          <rect x="146" y="214" width="244" height="26" rx="13" fill="#fff" stroke="rgba(20,32,28,.14)"/>
+          <circle cx="376" cy="227" r="8" fill="#0a6f63"/>
+          <!-- terminal window -->
+          <rect x="262" y="128" width="236" height="140" rx="14" fill="#14201c" opacity=".18" transform="translate(6 8)"/>
+          <rect x="262" y="128" width="236" height="140" rx="14" fill="url(#term)"/>
+          <path d="M276 128h208a14 14 0 0 1 14 14v6H262v-6a14 14 0 0 1 14-14z" fill="#24352f"/>
+          <circle cx="280" cy="141" r="4" fill="#e3a98d"/><circle cx="293" cy="141" r="4" fill="#f6c453"/><circle cx="306" cy="141" r="4" fill="#7fe0d2"/>
+          <text x="278" y="176" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#7fe0d2">&gt; claude</text>
+          <rect x="278" y="190" width="120" height="6" rx="3" fill="oklch(0.705 0.213 47.604)"/>
+          <rect x="278" y="204" width="168" height="6" rx="3" fill="#bfe5de" opacity=".5"/>
+          <rect x="278" y="218" width="96" height="6" rx="3" fill="oklch(0.723 0.219 149.579)"/>
+          <rect x="278" y="240" width="9" height="14" rx="1.5" fill="#7fe0d2"/>
+        </svg>
+        <div class="meta">
+          <span class="t-label">Up next · Session 1</span>
+          <h2>Working with Claude desktop and Claude Code</h2>
+          <div class="fmts"><span class="deg" style="--c:var(--c-pink)">Slides</span><span class="deg" style="--c:var(--c-green)">Interactive page</span></div>
+        </div>
+      </div>
+      <div class="tk-stub">
+        <span class="ctag" style="--head:var(--mint)" aria-hidden="true"><b>S</b><span>01</span></span>
+        <span class="soon">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" id="sessions" aria-labelledby="s-h">
+    <div class="sec-head"><h2 id="s-h" class="t-h2">Sessions <span class="count" id="s-count"></span></h2></div>
+    <div class="route" aria-hidden="true"><svg id="route"></svg></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="wrap band" id="formats" aria-labelledby="f-h">
+    <div class="sec-head"><h2 id="f-h" class="t-h2">How lessons look</h2></div>
+    <div class="fgrid" id="fgrid"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span class="logo"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V5h5.5a4.5 4.5 0 0 1 0 9H8"/></svg></i>Pytopia</span>
+  <span>Product with AI, a free course</span>
+  <a class="link-arrow" href="https://github.com/hejazizo/product-with-ai" style="margin-left:auto">Reference code on GitHub<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</footer>
+
+<script>
+{
+/* Add a session here when its artifact is published: set url and status:"live". */
+const sessions = [
+  {n:"01", title:"Working with Claude desktop and Claude Code", formats:["Slides","Interactive page"], status:"next", url:""},
+];
+const FMT = {
+  "Slides":{c:"var(--c-pink)"}, "Interactive page":{c:"var(--c-green)"}, "Dashboard":{c:"var(--c-orange)"}, "Diagram":{c:"var(--c-blue)"}
+};
+const formats = [
+  {name:"Slides", c:"var(--c-pink)", text:"Short decks for the ideas.",
+   svg:`<svg viewBox="0 0 200 120"><rect x="40" y="26" width="140" height="82" rx="8" fill="var(--surface)" stroke="var(--edge)"/><rect x="30" y="18" width="140" height="82" rx="8" fill="var(--surface)" stroke="var(--edge)"/><rect x="20" y="10" width="140" height="82" rx="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2"/><rect x="34" y="26" width="70" height="9" rx="4.5" fill="var(--ink)"/><circle cx="128" cy="58" r="18" fill="var(--c)" opacity=".85"/><rect x="34" y="46" width="56" height="6" rx="3" fill="var(--faint)"/><rect x="34" y="58" width="44" height="6" rx="3" fill="var(--faint)"/></svg>`},
+  {name:"Interactive pages", c:"var(--c-green)", text:"Play with the idea: sliders, steps, live results.",
+   svg:`<svg viewBox="0 0 200 120"><rect x="16" y="8" width="168" height="104" rx="10" fill="var(--surface)" stroke="var(--edge)"/><path d="M28 78 C 60 30, 96 96, 130 46 S 170 40, 172 40" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/><rect x="30" y="94" width="140" height="5" rx="2.5" fill="var(--line)"/><rect x="30" y="94" width="88" height="5" rx="2.5" fill="var(--c)"/><circle cx="118" cy="96.5" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="3"/></svg>`},
+  {name:"Dashboards", c:"var(--c-orange)", text:"Numbers and charts that tell one story.",
+   svg:`<svg viewBox="0 0 200 120"><rect x="16" y="8" width="168" height="104" rx="10" fill="var(--surface)" stroke="var(--edge)"/><text x="30" y="40" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="22" fill="var(--ink)">72%</text><rect x="30" y="50" width="40" height="5" rx="2.5" fill="var(--faint)"/>${[30,52,44,70,62,84].map((h,i)=>`<rect x="${92+i*14}" y="${100-h}" width="9" height="${h}" rx="3" fill="var(--c)" opacity="${i==5?1:.45}"/>`).join('')}<rect x="30" y="72" width="48" height="26" rx="6" fill="color-mix(in srgb,var(--c) 14%,transparent)"/></svg>`},
+  {name:"Diagrams", c:"var(--c-blue)", text:"How the parts connect, drawn on one board.",
+   svg:`<svg viewBox="0 0 200 120"><path d="M58 38 H100 M100 38 V82 H142 M58 38 V82 H100" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="4 4"/><rect x="22" y="22" width="56" height="32" rx="9" fill="var(--c)"/><rect x="82" y="66" width="56" height="32" rx="9" fill="var(--surface)" stroke="var(--c)" stroke-width="2"/><rect x="126" y="22" width="56" height="32" rx="9" fill="var(--surface)" stroke="var(--edge)"/><circle cx="154" cy="82" r="13" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2"/></svg>`},
+];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const chips = fs => fs.map(f => `<span class="deg" style="--c:${(FMT[f]||{}).c||'var(--c-blue)'}">${esc(f)}</span>`).join('');
+const stubText = s => s.status==="live" ? `<span class="link-arrow stub-r">Open<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>` : `<span class="soon">${s.status==="next"?"Up next":"Planned"}</span>`;
+const ticket = s => {
+  const tag = s.url ? 'a' : 'div';
+  const href = s.url ? ` href="${esc(s.url)}"` : '';
+  return `<${tag} class="ticket"${href}><div class="tk-top"><span class="t-label">Session ${Number(s.n)}</span><p class="ttl">${esc(s.title)}</p><div class="fmts" style="margin-top:auto">${chips(s.formats)}</div></div><div class="tk-stub"><span class="ctag" style="--head:${s.status==="live"?"var(--sun)":"var(--mint)"}" aria-hidden="true"><b>S</b><span>${esc(s.n)}</span></span>${stubText(s)}</div></${tag}>`;
+};
+const ghost = `<div class="ticket ghost" aria-label="More sessions to come"><div class="tk-top"><span class="t-label">Next</span><p class="ttl">More sessions get added here as they are made</p></div><div class="tk-stub"><span class="ctag" style="--head:var(--line);opacity:.5" aria-hidden="true"><b>S</b><span>··</span></span><span class="t-small">Planned after session 1</span></div></div>`;
+document.getElementById('strip').innerHTML = sessions.map(ticket).join('') + ghost;
+document.getElementById('s-count').textContent = sessions.length;
+document.getElementById('fgrid').innerHTML = formats.map(f => `<article class="card fcard" style="--c:${f.c}"><div class="thumb" aria-hidden="true">${f.svg}</div><div class="in"><div><h3 class="t-h3">${esc(f.name)}</h3><p>${esc(f.text)}</p></div></div></article>`).join('');
+/* route line: a dot above each ticket, joined by a dotted line */
+const rs = document.getElementById('route');
+const drawRoute = () => {
+  const cards = [...document.querySelectorAll('#strip .ticket')];
+  if (!cards.length) return;
+  const box = rs.getBoundingClientRect();
+  const first = cards[0].getBoundingClientRect().top;
+  const xs = cards.filter(c => Math.abs(c.getBoundingClientRect().top - first) < 4).map(c => { const r = c.getBoundingClientRect(); return r.left - box.left + 30; });
+  const y = 14, W = box.width;
+  rs.innerHTML = `<path d="M${xs[0]} ${y}H${W}" stroke="color-mix(in srgb,var(--teal) 45%,transparent)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>` +
+    xs.map((x,i) => `<circle cx="${x}" cy="${y}" r="${i<sessions.length?7:5}" fill="${i<sessions.length?'var(--teal)':'var(--bg)'}" stroke="var(--teal)" stroke-width="2"/>`).join('');
+};
+const routeObs = new ResizeObserver(drawRoute);
+routeObs.observe(document.getElementById('strip'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* Pytopia style v1 — shared by every Pytopia teaching artifact.
+   Based on the "warm restyle" design (Plus Jakarta Sans, warm off-white, deep teal, peach ticket stubs,
+   bright "sentence" colours). Inline this whole file in each artifact's <style>; artifacts can't load it remotely.
+   Load the font: <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"> */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light dark;
+  --font:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;
+  /* ground and text */
+  --bg:light-dark(#fbfaf9,#0f1513);
+  --surface:light-dark(#ffffff,#18211e);
+  --ink:light-dark(#14201c,#eef3f0);
+  --ink-2:light-dark(#3d4f48,#c4d0cb);
+  --muted:light-dark(#5b6b64,#a3b1ab);
+  --faint:light-dark(#9aa6a1,#6f7d77);
+  --line:light-dark(rgba(20,32,28,.08),rgba(238,243,240,.10));
+  --edge:light-dark(rgba(20,32,28,.10),rgba(238,243,240,.16));
+  --wash:light-dark(rgba(20,32,28,.05),rgba(238,243,240,.07));
+  /* brand */
+  --teal:#0d8f80;                              /* logo tile, route lines, dots */
+  --teal-deep:light-dark(#0a6f63,#4cc3b2);     /* primary buttons, links, "current" */
+  --on-teal:light-dark(#ffffff,#0f1513);
+  --mint:#bfe5de;                              /* calendar-tag head (later dates), soft teal fills */
+  --peach:#e3a98d;                             /* ticket stubs, warm blob */
+  --stub:light-dark(color-mix(in srgb,#e3a98d 16%,#fff),#2a211c);
+  --stub-edge:light-dark(color-mix(in srgb,#e3a98d 30%,transparent),color-mix(in srgb,#e3a98d 22%,transparent));
+  --sage:rgba(184,196,190,.28);                /* cool blob */
+  --clay:light-dark(#b8432a,#f08a6c);          /* "to do" segments, deadlines */
+  --amber:light-dark(#b45309,#f4b062);         /* soon / warning text */
+  --sun:#f6c453;                               /* calendar-tag head (now) */
+  /* "sentence" colours: one per coloured word, also icon strokes and chips */
+  --c-indigo:oklch(0.585 0.233 277.117);
+  --c-pink:oklch(0.656 0.241 354.308);
+  --c-orange:oklch(0.705 0.213 47.604);
+  --c-green:oklch(0.723 0.219 149.579);
+  --c-violet:oklch(0.606 0.25 292.717);        /* AI / Claude sparkle */
+  --c-blue:#3b82f6;
+  /* shape */
+  --r-card:24px;--r-ticket:20px;--r-row:20px;--r-ctl:14px;--r-tile:12px;
+  --shadow:0 16px 40px light-dark(rgba(20,32,28,.06),rgba(0,0,0,.35));
+  --lift:drop-shadow(0 14px 28px light-dark(rgba(20,32,28,.08),rgba(0,0,0,.4)));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-deep)}
+a:hover{color:var(--ink)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 55%,transparent);outline-offset:2px;border-radius:8px}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding-inline:max(28px,env(safe-area-inset-left,0px))}
+@media(max-width:600px){.wrap{padding-inline:16px}}
+.muted{color:var(--muted)}
+
+/* ---------- Type scale (4 sizes + labels) ---------- */
+.t-sentence{margin:0;font-size:clamp(30px,4.2vw,44px);line-height:1.45;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.t-h2{margin:0;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.t-h3{margin:0;font-size:18px;line-height:1.25;font-weight:800}
+.t-big{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.t-label{font-size:14px;font-weight:600;color:var(--muted)}
+.t-small{font-size:13px;color:var(--muted)}
+
+/* ---------- Background blobs (top of page only) ---------- */
+.blobs{position:absolute;inset:0 0 auto 0;height:720px;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:9999px;pointer-events:none;z-index:0}
+.blob.sage{top:-200px;left:40%;width:760px;height:480px;background:var(--sage);filter:blur(110px)}
+.blob.peach{top:80px;right:4%;width:380px;height:380px;background:color-mix(in srgb,#e8aa8c 28%,transparent);filter:blur(70px)}
+
+/* ---------- Header ---------- */
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-block:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--teal);display:grid;place-items:center;color:#fff;font-style:normal}
+.nav{display:flex;gap:24px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}
+.nav a[aria-current]{color:var(--ink);border-color:var(--teal)}
+
+/* ---------- Chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9999px;background:var(--wash);font-size:14px;font-weight:600;color:var(--ink)}
+.deg{display:inline-block;padding:.04em .3em;border-radius:.25em;line-height:1.15;font-size:.82em;font-weight:700;background:color-mix(in srgb,var(--c,var(--c-blue)) 13%,transparent);color:var(--c,var(--c-blue))}
+.count{font-size:14px;font-weight:600;color:var(--muted)}
+
+/* ---------- The sentence: coloured, dashed-underlined words ---------- */
+.w{color:var(--c);text-decoration:underline dashed 3px;text-underline-offset:8px;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+a.w:hover{color:var(--c);text-decoration-style:solid}
+
+/* ---------- Buttons ---------- */
+.btn{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:9999px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;background:var(--surface);border:1px solid var(--edge);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--teal-deep);border-color:transparent;color:var(--on-teal)}
+.btn.primary:hover{color:var(--on-teal);filter:brightness(1.08)}
+.icon-btn{width:44px;height:44px;border-radius:9999px;border:1px solid var(--edge);background:var(--surface);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--teal-deep);text-decoration:none;white-space:nowrap}
+
+/* ---------- Ask pill (input with sparkle and round send) ---------- */
+.ask{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:9999px;background:var(--surface);border:1px solid var(--edge);box-shadow:0 8px 24px light-dark(rgba(20,32,28,.05),rgba(0,0,0,.3))}
+.ask input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;background:transparent;color:var(--ink)}
+.ask button{flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:var(--teal-deep);color:var(--on-teal);display:grid;place-items:center;cursor:pointer}
+
+/* ---------- Icon tile: tinted square holding a stroke icon ---------- */
+.tile{flex:none;width:40px;height:40px;border-radius:var(--r-tile);display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--teal)) 12%,transparent);color:var(--c,var(--teal-deep))}
+.tile.sm{width:32px;height:32px;border-radius:10px}
+
+/* ---------- Card ---------- */
+.card{border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px}
+.card.warm{background:var(--stub);border-color:var(--stub-edge);box-shadow:none}
+.dotted-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 20%,transparent)}
+.list-row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.list-row:first-child{border-top:0}
+
+/* ---------- Row (result list item) ---------- */
+.row{display:grid;gap:20px;align-items:center;padding:16px 20px;border-radius:var(--r-row);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.row:hover{border-color:var(--edge);color:var(--ink)}
+
+/* ---------- Ticket: white top, notched corners, dotted tear line, peach stub ---------- */
+.ticket{display:flex;flex-direction:column;filter:var(--lift);color:var(--ink);text-decoration:none}
+.ticket:hover{color:var(--ink)}
+.ticket>.tk-top{background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:var(--r-ticket) var(--r-ticket) 0 0;
+  -webkit-mask:radial-gradient(circle 12px at 0 100%,transparent 11.5px,#000 12px),radial-gradient(circle 12px at 100% 100%,transparent 11.5px,#000 12px);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 12px at 0 100%,transparent 11.5px,#000 12px),radial-gradient(circle 12px at 100% 100%,transparent 11.5px,#000 12px);mask-composite:intersect;padding:18px}
+.ticket>.tk-stub{position:relative;background:var(--stub);border:1px solid var(--stub-edge);border-top:0;border-radius:0 0 var(--r-ticket) var(--r-ticket);
+  -webkit-mask:radial-gradient(circle 12px at 0 0,transparent 11.5px,#000 12px),radial-gradient(circle 12px at 100% 0,transparent 11.5px,#000 12px);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 12px at 0 0,transparent 11.5px,#000 12px),radial-gradient(circle 12px at 100% 0,transparent 11.5px,#000 12px);mask-composite:intersect;
+  padding:16px 18px;display:flex;align-items:center;gap:14px}
+.ticket>.tk-stub::before{content:"";position:absolute;left:18px;right:18px;top:-3px;height:6px;background:radial-gradient(circle 3px,color-mix(in srgb,#e3a98d 55%,transparent) 2.6px,transparent 3px) 0 0/14px 6px repeat-x}
+.ticket.ghost{filter:none}
+.ticket.ghost>.tk-top,.ticket.ghost>.tk-stub{background:transparent;border:2px dashed var(--edge)}
+.ticket.ghost>.tk-top{border-bottom:0}.ticket.ghost>.tk-stub{border-top:0}
+.ticket.ghost>.tk-stub::before{display:none}
+
+/* ---------- Calendar tag (DEC / 7) — also used as a session number tag (S / 01) ---------- */
+.ctag{flex:none;display:block;width:50px;border:2px solid #14201c;border-radius:9px;overflow:hidden;background:#fff;text-align:center;color:#14201c;box-shadow:0 0 0 3px var(--surface),0 6px 12px rgba(20,32,28,.14)}
+.ctag b{display:block;padding:2px 0;border-bottom:2px solid #14201c;background:var(--head,var(--sun));font-size:10px;font-weight:800;letter-spacing:.08em}
+.ctag span{display:block;padding:6px 0;font-size:20px;font-weight:800;line-height:1;letter-spacing:-.02em}
+
+/* ---------- Segment progress (done = teal, to do = clay tint, later = grey) ---------- */
+.segs{display:flex;gap:3px;width:110px}
+.segs i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.segs i.done{background:var(--teal-deep)}
+.segs i.todo{background:color-mix(in srgb,#b8432a 55%,var(--surface))}
+.bar{height:6px;border-radius:9999px;background:var(--line)}
+.bar>i{display:block;height:6px;min-width:6px;border-radius:9999px;background:var(--c,var(--c-indigo))}
+
+/* ---------- Bands ---------- */
+.band{padding-block:clamp(28px,4vw,56px)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

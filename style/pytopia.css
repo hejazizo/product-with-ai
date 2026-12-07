@@ -5,29 +5,29 @@
 
 /* ---------- Tokens ---------- */
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --font:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;
   /* ground and text */
-  --bg:light-dark(#fbfaf9,#0f1513);
-  --surface:light-dark(#ffffff,#18211e);
-  --ink:light-dark(#14201c,#eef3f0);
-  --ink-2:light-dark(#3d4f48,#c4d0cb);
-  --muted:light-dark(#5b6b64,#a3b1ab);
-  --faint:light-dark(#9aa6a1,#6f7d77);
-  --line:light-dark(rgba(20,32,28,.08),rgba(238,243,240,.10));
-  --edge:light-dark(rgba(20,32,28,.10),rgba(238,243,240,.16));
-  --wash:light-dark(rgba(20,32,28,.05),rgba(238,243,240,.07));
+  --bg:#fbfaf9;
+  --surface:#ffffff;
+  --ink:#14201c;
+  --ink-2:#3d4f48;
+  --muted:#5b6b64;
+  --faint:#9aa6a1;
+  --line:rgba(20,32,28,.08);
+  --edge:rgba(20,32,28,.10);
+  --wash:rgba(20,32,28,.05);
   /* brand */
   --teal:#0d8f80;                              /* logo tile, route lines, dots */
-  --teal-deep:light-dark(#0a6f63,#4cc3b2);     /* primary buttons, links, "current" */
-  --on-teal:light-dark(#ffffff,#0f1513);
+  --teal-deep:#0a6f63;     /* primary buttons, links, "current" */
+  --on-teal:#ffffff;
   --mint:#bfe5de;                              /* calendar-tag head (later dates), soft teal fills */
   --peach:#e3a98d;                             /* ticket stubs, warm blob */
-  --stub:light-dark(color-mix(in srgb,#e3a98d 16%,#fff),#2a211c);
-  --stub-edge:light-dark(color-mix(in srgb,#e3a98d 30%,transparent),color-mix(in srgb,#e3a98d 22%,transparent));
+  --stub:color-mix(in srgb,#e3a98d 16%,#fff);
+  --stub-edge:color-mix(in srgb,#e3a98d 30%,transparent);
   --sage:rgba(184,196,190,.28);                /* cool blob */
-  --clay:light-dark(#b8432a,#f08a6c);          /* "to do" segments, deadlines */
-  --amber:light-dark(#b45309,#f4b062);         /* soon / warning text */
+  --clay:#b8432a;          /* "to do" segments, deadlines */
+  --amber:#b45309;         /* soon / warning text */
   --sun:#f6c453;                               /* calendar-tag head (now) */
   /* "sentence" colours: one per coloured word, also icon strokes and chips */
   --c-indigo:oklch(0.585 0.233 277.117);
@@ -38,11 +38,10 @@
   --c-blue:#3b82f6;
   /* shape */
   --r-card:24px;--r-ticket:20px;--r-row:20px;--r-ctl:14px;--r-tile:12px;
-  --shadow:0 16px 40px light-dark(rgba(20,32,28,.06),rgba(0,0,0,.35));
-  --lift:drop-shadow(0 14px 28px light-dark(rgba(20,32,28,.08),rgba(0,0,0,.4)));
+  --shadow:0 16px 40px rgba(20,32,28,.06);
+  --lift:drop-shadow(0 14px 28px rgba(20,32,28,.08));
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}  /* always the warm light ground, also in dark mode */
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box;min-width:0}
@@ -95,7 +94,7 @@ a.w:hover{color:var(--c);text-decoration-style:solid}
 .link-arrow{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--teal-deep);text-decoration:none;white-space:nowrap}
 
 /* ---------- Ask pill (input with sparkle and round send) ---------- */
-.ask{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:9999px;background:var(--surface);border:1px solid var(--edge);box-shadow:0 8px 24px light-dark(rgba(20,32,28,.05),rgba(0,0,0,.3))}
+.ask{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:9999px;background:var(--surface);border:1px solid var(--edge);box-shadow:0 8px 24px rgba(20,32,28,.05)}
 .ask input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;background:transparent;color:var(--ink)}
 .ask button{flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:var(--teal-deep);color:var(--on-teal);display:grid;place-items:center;cursor:pointer}
 
@@ -124,7 +123,7 @@ a.w:hover{color:var(--c);text-decoration-style:solid}
   -webkit-mask:radial-gradient(circle 12px at 0 0,transparent 11.5px,#000 12px),radial-gradient(circle 12px at 100% 0,transparent 11.5px,#000 12px);-webkit-mask-composite:source-in;
   mask:radial-gradient(circle 12px at 0 0,transparent 11.5px,#000 12px),radial-gradient(circle 12px at 100% 0,transparent 11.5px,#000 12px);mask-composite:intersect;
   padding:16px 18px;display:flex;align-items:center;gap:14px}
-.ticket>.tk-stub::before{content:"";position:absolute;left:18px;right:18px;top:-3px;height:6px;background:radial-gradient(circle 3px,color-mix(in srgb,#e3a98d 55%,transparent) 2.6px,transparent 3px) 0 0/14px 6px repeat-x}
+.ticket>.tk-stub::before{content:"";position:absolute;left:18px;right:18px;top:3px;height:6px;background:radial-gradient(circle 3px,color-mix(in srgb,#e3a98d 55%,transparent) 2.6px,transparent 3px) 0 0/14px 6px repeat-x}
 .ticket.ghost{filter:none}
 .ticket.ghost>.tk-top,.ticket.ghost>.tk-stub{background:transparent;border:2px dashed var(--edge)}
 .ticket.ghost>.tk-top{border-bottom:0}.ticket.ghost>.tk-stub{border-top:0}
